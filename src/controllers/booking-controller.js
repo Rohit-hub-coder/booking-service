@@ -1,6 +1,5 @@
 const { StatusCodes } = require('http-status-codes');
 const BookingService = require('../services/booking-service');
-
 const bookingService = new BookingService();
 
 const createBooking = async (req, res) => {
@@ -10,7 +9,6 @@ const createBooking = async (req, res) => {
       flightId: req.body.flightId,
       noOfSeats: req.body.noOfSeats
     });
-
     return res.status(StatusCodes.CREATED).json({
       message: 'Booking created successfully',
       data: response,
@@ -27,7 +25,6 @@ const createBooking = async (req, res) => {
         err: {}
       });
     }
-
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message: 'Internal Server Error',
       data: {},
@@ -56,7 +53,6 @@ const getBookings = async (req, res) => {
         err: {}
       });
     }
-
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message: 'Internal Server Error',
       data: {},
@@ -85,7 +81,6 @@ const getBooking = async (req, res) => {
         err: {}
       });
     }
-
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message: 'Internal Server Error',
       data: {},
@@ -97,7 +92,7 @@ const getBooking = async (req, res) => {
 
 const cancelBooking = async (req, res) => {
   try {
-    const response = await bookingService.cancelBooking(req.user.userId, req.params.id);
+    const response = await bookingService.cancelBooking(req.user.id, req.params.id);
     return res.status(StatusCodes.OK).json({
       message: 'Booking cancelled successfully',
       data: response,
@@ -114,7 +109,6 @@ const cancelBooking = async (req, res) => {
         err: {}
       });
     }
-
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message: 'Internal Server Error',
       data: {},
