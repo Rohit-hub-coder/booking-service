@@ -11,6 +11,7 @@ app.use(express.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use('/api', apiRoutes);
+app.get('/api/v1/health', (req, res) => res.status(200).json({ status: 'ok' }));
 startOutboxPoller();
 
 app.listen(PORT, () => {

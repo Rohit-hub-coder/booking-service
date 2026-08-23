@@ -9,7 +9,7 @@ const pollOutbox = async () => {
     });
 
     for (const message of pendingMessages) {
-      await publishMessage(message.payload);
+      await publishMessage(message.payload, message.eventType);
       await message.update({ status: 'Sent' });
     }
   } catch (error) {

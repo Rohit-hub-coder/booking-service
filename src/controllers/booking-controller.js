@@ -6,7 +6,7 @@ const bookingService = new BookingService();
 const createBooking = async (req, res) => {
   try {
     const response = await bookingService.createBooking({
-      userId: req.user.userId,
+      userId: req.user.id,
       flightId: req.body.flightId,
       noOfSeats: req.body.noOfSeats
     });
@@ -39,7 +39,7 @@ const createBooking = async (req, res) => {
 
 const getBookings = async (req, res) => {
   try {
-    const response = await bookingService.getBookings(req.user.userId, req.query);
+    const response = await bookingService.getBookings(req.user.id, req.query);
     return res.status(StatusCodes.OK).json({
       message: 'Bookings fetched successfully',
       data: response,
@@ -68,7 +68,7 @@ const getBookings = async (req, res) => {
 
 const getBooking = async (req, res) => {
   try {
-    const response = await bookingService.getBooking(req.user.userId, req.params.id);
+    const response = await bookingService.getBooking(req.user.id, req.params.id);
     return res.status(StatusCodes.OK).json({
       message: 'Booking fetched successfully',
       data: response,
