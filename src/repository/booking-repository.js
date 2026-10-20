@@ -1,8 +1,8 @@
 const { Booking } = require('../models');
 
 class BookingRepository {
-  async create(bookingData) {
-    return Booking.create(bookingData);
+  async create(bookingData, options = {}) {
+    return Booking.create(bookingData, options);
   }
 
   async findById(id) {

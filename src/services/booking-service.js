@@ -4,7 +4,7 @@ const { AppError } = require('../utils/errors');
 const { FLIGHT_SERVICE_PATH } = require('../config/serverConfig');
 const BookingRepository = require('../repository/booking-repository');
 const PaymentService = require('./payment-service');
-const { Outbox } = require('../models');
+const { Outbox, sequelize } = require('../models');
 
 class BookingService {
   constructor() {
@@ -55,11 +55,14 @@ class BookingService {
         }
 
         booking.status = 'Booked';
-        const createdBooking = await this.bookingRepository.create(booking);
-        await Outbox.create({
-          eventType: 'booking.created',
-          payload: JSON.stringify({ bookingId: createdBooking.id, userId: createdBooking.userId, status: createdBooking.status }),
-          status: 'Pending'
+        const createdBooking = await sequelize.transaction(async (t) => {
+          const newBooking = await this.bookingRepository.create(booking, { transaction: t });
+          await Outbox.create({
+            eventType: 'booking.created',
+            payload: JSON.stringify({ bookingId: newBooking.id, userId: newBooking.userId, status: newBooking.status }),
+            status: 'Pending'
+          }, { transaction: t });
+          return newBooking;
         });
         return createdBooking;
       } catch (error) {
